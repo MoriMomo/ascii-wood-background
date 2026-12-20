@@ -1,0 +1,38 @@
+{
+  "name": "ascii-wood-background",
+  "version": "2.0.0",
+  "description": "GPU-accelerated real-life botanical wood ASCII backgrounds built on asciify-engine.",
+  "type": "module",
+  "main": "./wood-presets.js",
+  "types": "./wood-presets.d.ts",
+  "exports": {
+    ".": {
+      "types": "./wood-presets.d.ts",
+      "import": "./wood-presets.js"
+    },
+    "./react": {
+      "types": "./AsciiBackground.d.ts",
+      "import": "./AsciiBackground.jsx"
+    }
+  },
+  "files": [
+    "wood-presets.js",
+    "wood-presets.d.ts",
+    "AsciiBackground.jsx",
+    "AsciiBackground.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check wood-presets.js"
+  },
+  "peerDependencies": {
+    "asciify-engine": "^5.1.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}
