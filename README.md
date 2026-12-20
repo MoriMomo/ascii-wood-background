@@ -1,54 +1,139 @@
 # ASCII Wood Background
 
-GPU-accelerated (WebGL2) procedural botanical wood backgrounds built on [`asciify-engine`](https://asciify.org/docs).
+GPU-accelerated (WebGL2) procedural botanical wood ASCII backgrounds built on [`asciify-engine`](https://asciify.org/docs) — **8 real-life wood GLSL shaders**, tactile physics, TypeScript definitions, and a drop-in React component.
 
-## 8 Real-Life Wood Species
-- **Burmese Teak** (`teak`) — flat-sawn cathedral arches, deflected knots, oiled mineral streaks
-- **American Black Walnut** (`walnut`) — crown-cut sweeping figure with heartwood-to-sapwood transition
-- **Quarter-Sawn White Oak** (`whiteOak`) — straight vertical rings crossed by pale medullary ray flecks
-- **Mediterranean Olivewood** (`olivewood`) — swirling marbled honey-gold and chocolate-umber grain ribbons
-- **Shou Sugi Ban** (`shouSugiBan`) — charred cedar fractured into alligator-char scales with soot fissures
-- **African Zebrawood** (`zebrawood`) — bold alternating espresso and golden-ochre interlocked stripes
-- **Curly Tiger Maple** (`curlyMaple`) — lustrous horizontal tiger-flame curls with scattered birdseye dimples
-- **End-Grain Redwood** (`endGrain`) — concentric trunk cross-section rings with radial drying checks
+**[Live Interactive Demo →](https://morimomo.github.io/ascii-wood-background/)**
 
-Moving the cursor casts a warm raking studio light across the grain; clicking sends an anisotropic acoustic knock wave traveling faster along the wood fibers than across them.
+![Burmese Teak ASCII Wood Background](assets/teak.png)
 
-## Files
-- `wood-presets.js` / `wood-presets.d.ts` — 8 procedural GLSL wood shaders, `woodKnockTap`, and multi-instance `createWoodBackground()`
-- `AsciiBackground.jsx` / `AsciiBackground.d.ts` — React component wrapping `createWoodBackground()`
-- `package.json` — package exports (`"."` and `"./react"`) + TypeScript types
-- `index.html` — Timber Specimen Archive demo + live multi-instance component preview
+---
 
-## Run the Demo
-ES modules require a local HTTP server:
+## Highlights & Technical Craft
 
-    npx serve .
+- **8 Procedural GLSL ES 3.00 Wood Shaders** — Rendered at infinite resolution on WebGL2 with zero external texture assets.
+- **Botanical Timber Anatomy:**
+  - Tilted 3D cylindrical **cathedral arches** & ring-deflecting knots (*Burmese Teak*)
+  - Organic **heartwood-to-sapwood** boundaries (*Black Walnut*)
+  - Quarter-sawn straight rings crossed by **medullary ray flecks** (*White Oak*)
+  - Multi-octave domain-warped **marbled grain swirls** (*Olivewood*)
+  - 3×3 Voronoi **alligator-char fissures** & ash ridges (*Shou Sugi Ban*)
+  - Interlocked **dual-tone zebra bands** (*African Zebrawood*)
+  - Chatoyant **tiger-flame curls** & birdseye knots (*Curly Maple*)
+  - Concentric **end-grain trunk rings** with radial drying checks (*End-Grain Redwood*)
+- **Tactile Physics:** Cursor movement casts a warm raking studio light across wood luster and medullary rays; clicking sends an **anisotropic acoustic knock wave** (`woodKnockTap`) traveling ~2.2× faster along wood fibers than across them.
+- **Production Component Architecture:** Per-instance shader & parameter isolation (multiple independent wood cards run simultaneously without shared state), SSR guards, automatic `clear` zone support around typography, and full TypeScript `.d.ts` definitions.
+
+---
+
+## 8 Timber Specimens
+
+| Burmese Teak (`teak`) | Black Walnut (`walnut`) |
+| :---: | :---: |
+| ![Burmese Teak](assets/teak.png) | ![Black Walnut](assets/walnut.png) |
+| **White Oak (`whiteOak`)** | **Olivewood (`olivewood`)** |
+| ![White Oak](assets/white-oak.png) | ![Olivewood](assets/olivewood.png) |
+| **Shou Sugi Ban (`shouSugiBan`)** | **Zebrawood (`zebrawood`)** |
+| ![Shou Sugi Ban](assets/shou-sugi-ban.png) | ![Zebrawood](assets/zebrawood.png) |
+| **Curly Maple (`curlyMaple`)** | **End-Grain Redwood (`endGrain`)** |
+| ![Curly Maple](assets/curly-maple.png) | ![End-Grain Redwood](assets/end-grain.png) |
+
+### Multi-Instance Component Isolation
+Three independent `createWoodBackground()` instances running simultaneously with separate species, light/dark themes, monochrome ink, and cleared title plates:
+
+![Multi-Instance Component Demo](assets/component-demo.png)
+
+---
+
+## Quick Start
+
+### Install from GitHub (React / Vite / Next.js)
+
+```bash
+npm i github:MoriMomo/ascii-wood-background asciify-engine
+```
+
+```jsx
+import AsciiBackground from 'ascii-wood-background/react';
+
+// 1. Absolute background layer inside a relative container
+export function Hero() {
+  return (
+    <section style={{ position: 'relative', minHeight: '100vh' }}>
+      <AsciiBackground species="teak" clear="h1" />
+      <h1 style={{ position: 'relative', zIndex: 1 }}>Living Timber</h1>
+    </section>
+  );
+}
+
+// 2. Self-contained wrapper around children
+export function Card() {
+  return (
+    <AsciiBackground species="zebrawood" theme="light" clear="h2" style={{ minHeight: 320 }}>
+      <h2>Quartered Zebrawood</h2>
+    </AsciiBackground>
+  );
+}
+```
+
+> **Next.js App Router:** Add `'use client';` as the first line if importing `AsciiBackground.jsx` directly into a Server Component tree.
+
+### Vanilla JS / Zero-Build HTML
+
+Map `asciify-engine/backgrounds` and `asciify-engine/field` via a browser `<script type="importmap">`:
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "asciify-engine/backgrounds": "https://esm.sh/asciify-engine@5.1.36/backgrounds",
+    "asciify-engine/field": "https://esm.sh/asciify-engine@5.1.36/field"
+  }
+}
+</script>
+<script type="module">
+  import { createWoodBackground } from './wood-presets.js';
+
+  const bg = createWoodBackground(document.getElementById('hero'), {
+    species: 'olivewood',
+    theme: 'light',
+    clear: '#headline',
+  });
+</script>
+```
+
+### Run the Demo Locally
+
+```bash
+npx serve .
+```
 
 > **Windows + Python note:** `python -m http.server` often serves `.js` as `text/plain` on Windows, which blocks ES modules. Use `npx serve .` or map `.js` to `text/javascript`.
 
-## Use in a React / Vite / Next.js Project
-Install `asciify-engine`, then copy `wood-presets.js`, `wood-presets.d.ts`, `AsciiBackground.jsx`, and `AsciiBackground.d.ts` (or install this folder as a local package):
+---
 
-    npm i asciify-engine
+## API & Props Reference
 
-    import AsciiBackground from './components/AsciiBackground/AsciiBackground';
+### `createWoodBackground(target, options)`
 
-    // 1. Background layer inside a relative container:
-    <section style={{ position: 'relative', minHeight: '100vh' }}>
-      <AsciiBackground species="teak" />
-      <h1 style={{ position: 'relative', zIndex: 1 }}>Living Timber</h1>
-    </section>
+- `species`: `'teak' | 'walnut' | 'whiteOak' | 'olivewood' | 'shouSugiBan' | 'zebrawood' | 'curlyMaple' | 'endGrain'` (default `'teak'`)
+- `colorMode`: `'species' | 'monochrome'` (default `'species'`)
+- `theme`: `'light' | 'dark'` (default `'light'`)
+- `cellSize`: `number` (default per species, `9`–`10`)
+- `lightStrength`: `number` (default `0.85`)
+- `grainScale`: `number` (default `1`)
+- `speed`: `number` (`0` = still, default `1`)
+- `interactive`: `boolean` (raking light + anisotropic knock, default `true`)
+- `clear`: `HTMLElement | RefObject | string | false` (default `false`)
+- `opacity`: `number` (default `0.95`)
 
-    // 2. Self-contained wrapper with automatic text clearing:
-    <AsciiBackground species="zebrawood" clear="h1" style={{ minHeight: 320 }}>
-      <h1>Living Timber</h1>
-    </AsciiBackground>
+Returns `{ setSpecies, setColorMode, setTheme, setLightStrength, setGrainScale, update, play, pause, destroy, handle }`.
 
-Next.js App Router: add `'use client';` at the top of `AsciiBackground.jsx`.
+### `<AsciiBackground />` Props
 
-## Multi-Instance Safe
-Each `createWoodBackground()` / `<AsciiBackground />` creates its own isolated shader effects and knock-tap state, so multiple wood cards with different species, themes (`light`/`dark`), and `colorMode` (`species`/`monochrome`) run cleanly side-by-side.
+All options above, plus `theme="auto"` (auto-follows `data-theme="dark"` / `.dark` on `<html>` and `<body>`), `zIndex`, `className`, `style`, `children`, and `ref` (`{ setSpecies, setColorMode, setTheme, update, play, pause, pulse }`).
 
-## Props (`<AsciiBackground />`)
-`species`, `colorMode` (`'species' | 'monochrome'`), `theme` (`'auto' | 'light' | 'dark'`), `finish`, `charset`, `cellSize`, `speed`, `interactive`, `lightStrength`, `grainScale`, `clear` (`HTMLElement | RefObject | string | false`), `opacity`, `zIndex`, `className`, `style`, `children`.
+---
+
+## License
+
+[MIT](LICENSE) © 2026 MoriMomo

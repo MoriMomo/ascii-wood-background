@@ -1,7 +1,28 @@
 {
   "name": "ascii-wood-background",
   "version": "2.0.0",
-  "description": "GPU-accelerated real-life botanical wood ASCII backgrounds built on asciify-engine.",
+  "description": "GPU-accelerated (WebGL2) procedural botanical wood ASCII backgrounds — 8 real-life wood GLSL shaders + React component.",
+  "author": "MoriMomo",
+  "homepage": "https://morimomo.github.io/ascii-wood-background/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MoriMomo/ascii-wood-background.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MoriMomo/ascii-wood-background/issues"
+  },
+  "keywords": [
+    "ascii",
+    "wood",
+    "webgl2",
+    "glsl",
+    "shaders",
+    "background",
+    "react",
+    "typescript",
+    "asciify-engine",
+    "procedural-textures"
+  ],
   "type": "module",
   "main": "./wood-presets.js",
   "types": "./wood-presets.d.ts",
@@ -20,6 +41,7 @@
     "wood-presets.d.ts",
     "AsciiBackground.jsx",
     "AsciiBackground.d.ts",
+    "LICENSE",
     "README.md"
   ],
   "scripts": {
